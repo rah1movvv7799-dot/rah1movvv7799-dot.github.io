@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRUCE DONAT — 2027</title>
+  <style>
+    :root {
+      --bg: #e9efff;
+      --surface: #ffffff;
+      --surface-2: #f3f5fc;
+      --text: #121521;
+      --muted: #646b82;
+      --accent: #5b4bff;
+      --gold: #f5b924;
+      --line: rgba(18, 21, 33, .1);
+    }
+    body.dark {
+      --bg: #0b0c10;
+      --surface: #15171e;
+      --surface-2: #1c1f29;
+      --text: #f5f7fb;
+      --muted: #9aa0b2;
+      --accent: #7c6cff;
+      --line: rgba(255, 255, 255, .1);
+    }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px 14px 96px; }
+    .wrap { max-width: 560px; margin: 0 auto; }
+
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .top-actions { display: flex; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar { width: 44px; height: 44px; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 900; flex-shrink: 0; }
+    .title { font-weight: 900; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--gold); color: #111; font-weight: 900; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 8px 10px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
+    .btn.on { border-color: var(--gold); color: var(--gold); }
+
+    .banner {
+      background: linear-gradient(135deg, #5b4bff, #7d3cff);
+      color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .banner-price { font-size: 30px; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .seg { display: flex; gap: 4px; background: rgba(0,0,0,.22); padding: 4px; border-radius: 12px; flex-shrink: 0; }
+    .seg button { border: 0; background: transparent; color: #fff; padding: 6px 10px; border-radius: 9px; cursor: pointer; font-weight: 800; }
+    .seg button.active { background: #fff; color: #121521; }
+
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .game-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 14px; padding: 10px 12px; font-weight: 800; cursor: pointer; text-align: left; min-width: 0;
+    }
+    .game-btn.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { display: inline-flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .pill button { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 7px 12px; font-weight: 800; cursor: pointer; }
+    .pill button.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    .packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .pack {
+      border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px;
+      padding: 10px; cursor: pointer; text-align: left; color: var(--text); min-width: 0;
+    }
+    .pack.selected { border-color: var(--accent); background: rgba(124,108,255,.14); }
+    .disc { display: inline-block; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 6px; background: rgba(91,75,255,.16); color: var(--accent); }
+    .strike { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+
+    .eagle-box {
+      background: #0b0c10; color: #f5f7fb; border: 1px solid rgba(245,185,36,.35);
+      border-radius: 22px; padding: 14px; margin-bottom: 12px;
+    }
+    .eagle-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .eagle-hub-badge { background: #fff; color: #0b0c10; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
+    .eagle-wallet { background: #15171e; border: 1px solid rgba(255,255,255,.12); color: var(--gold); border-radius: 999px; padding: 7px 12px; font-weight: 900; font-size: 12px; }
+
+    .eagle-cats { display: flex; flex-direction: column; gap: 10px; }
+    .eagle-cat {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #15171e; border: 1px solid rgba(255,255,255,.1); color: #f5f7fb;
+      border-radius: 18px; padding: 12px 14px; cursor: pointer; text-align: left;
+    }
+    .eagle-cat-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .eagle-ico {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: #1c1f29; border: 1px solid rgba(255,255,255,.1); font-size: 20px; font-weight: 900; flex-shrink: 0;
+    }
+
+    .eagle-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .eagle-back {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14);
+      background: #15171e; color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center;
+    }
+    .eagle-page-title { font-size: 20px; font-weight: 900; margin: 0; }
+
+    .eagle-calc {
+      margin-bottom: 12px; padding: 12px; border-radius: 16px;
+      background: #15171e; border: 1px solid rgba(245,185,36,.35);
+    }
+    .eagle-calc-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+    .eagle-calc-row input { margin: 0; flex: 1; }
+    .eagle-calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .eagle-calc-grid select { margin: 0; }
+
+    .eagle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .eagle-item {
+      background: linear-gradient(180deg, rgba(245,185,36,.28), #15171e 62%);
+      border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 12px; cursor: pointer; min-width: 0;
+    }
+    .eagle-item.special {
+      background: linear-gradient(180deg, rgba(255,77,109,.38), #15171e 65%);
+      border-color: rgba(255,77,109,.65);
+    }
+    .eagle-item.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+    .eagle-thumb {
+      width: 100%; height: 104px; border-radius: 14px; background: rgba(0,0,0,.35);
+      display: grid; place-items: center; overflow: hidden; margin-bottom: 10px; color: var(--muted); font-size: 12px; font-weight: 700;
+    }
+    .eagle-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .tag-new { background: #fff; color: #111; font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 5px; margin-left: 4px; }
+    .tag-special { background: var(--gold); color: #111; font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 5px; margin-left: 4px; }
+
+    input, select, textarea {
+      width: 100%; min-width: 0; max-width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text); margin-top: 8px;
+    }
+    .pay-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .pay-row:last-child { border-bottom: 0; }
+    .submit-btn {
+      width: 100%; margin-top: 10px; padding: 13px; border: 0; border-radius: 14px;
+      background: linear-gradient(135deg, #5b4bff, #f5b924); color: #0b0c10; font-weight: 900; cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .order-card, .review-card { padding: 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px; }
+
+    .dock {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 536px; margin: 0 auto;
+      background: #15171e; color: #fff; border-radius: 999px; padding: 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .dock button { border: 0; background: transparent; color: #9aa0b2; padding: 8px 4px; border-radius: 999px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .dock button.active { background: #fff; color: #111; }
+  </style>
+</head>
+<body class="dark">
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="avatar">B</div>
+        <div>
+          <div class="title">Bruce Shop <span class="badge">2027</span></div>
+          <div class="sub">@bruce_shop_bot</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="musicBtn" class="btn" type="button" onclick="toggleMusic()">🔇 Jingle Bells</button>
+        <button class="btn" type="button" onclick="document.body.classList.toggle('dark')">🌙 / ☀️</button>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div>
+        <div style="font-size:12px;opacity:.9;">К оплате</div>
+        <div class="banner-price" id="bannerPrice">120 ₽</div>
+        <div id="bannerItem" style="font-size:13px;">FREE FIRE · 100 + 10 бонус</div>
+      </div>
+      <div class="seg" id="currencySeg">
+        <button id="btnSMN" type="button" onclick="setCurrency('SMN')">СМН</button>
+        <button id="btnRUB" type="button" class="active" onclick="setCurrency('RUB')">₽</button>
+      </div>
+    </div>
+
+    <div class="games">
+      <button class="game-btn active" type="button" data-game="ff" onclick="switchGame('ff')">🔥 Free Fire</button>
+      <button class="game-btn" type="button" data-game="so2" onclick="switchGame('so2')">🪙 Standoff 2</button>
+      <button class="game-btn" type="button" data-game="pubg" onclick="switchGame('pubg')">🎯 PUBG Mobile</button>
+      <button class="game-btn" type="button" data-game="eagle" onclick="switchGame('eagle')">🦅 EAGLE CRMP <span class="badge">HUB</span></button>
+    </div>
+
+    <div id="tabShop">
+      <div id="standardCard" class="card">
+        <div class="row">
+          <div>
+            <div id="gameTitle" style="font-weight:900;font-size:16px;">FREE FIRE</div>
+            <div id="gameSub" class="sub">Алмазы и ваучеры · регион СНГ</div>
+          </div>
+          <div class="sub">Регион: <b>СНГ ✓</b></div>
+        </div>
+        <div id="subTabs" class="pill">
+          <button id="subDiamonds" type="button" class="active" onclick="setSubTab('diamonds')">Алмазы</button>
+          <button id="subVouchers" type="button" onclick="setSubTab('vouchers')">Ваучеры</button>
+        </div>
+        <div id="packsGrid" class="packs"></div>
+      </div>
+
+      <div id="eagleHub" class="eagle-box" style="display:none;">
+        <div class="eagle-head">
+          <div>
+            <div class="title" style="color:#fff;">EAGLE CRMP <span class="eagle-hub-badge">HUB</span></div>
+            <div class="sub">EAGLE SHOP · #1</div>
+          </div>
+          <div class="eagle-wallet">₽ / СМН</div>
+        </div>
+
+        <div id="eagleHubScreen">
+          <div id="eagleCats" class="eagle-cats"></div>
+        </div>
+
+        <div id="eaglePageScreen" style="display:none;">
+          <div class="eagle-nav">
+            <button class="eagle-back" type="button" onclick="closeEaglePage()">‹</button>
+            <h3 id="eaglePageTitle" class="eagle-page-title">Тачки</h3>
+          </div>
+
+          <div id="eagleDonateCalc" class="eagle-calc" style="display:none;">
+            <div style="font-weight:800;font-size:14px;">Своя сумма EC (формула: EC / 60 ₽)</div>
+            <div class="sub">6 000 EC = 100 ₽ · 60 000 EC = 1 000 ₽</div>
+            <div class="eagle-calc-row">
+              <input id="eagleEcInput" type="number" min="60" step="100" value="60000" oninput="updateEagleDonateCalc()" placeholder="Сколько EC нужно" />
+              <button type="button" class="btn" onclick="applyCustomEagleEc()">Выбрать</button>
+            </div>
+            <div id="eagleEcPreview" style="margin-top:8px;font-weight:900;font-size:13px;color:var(--gold);"></div>
+          </div>
+
+          <div id="eagleAdminCalc" class="eagle-calc" style="display:none;">
+            <div style="font-weight:800;font-size:14px;">Повышение / покупка админ-прав (до 11 lvl)</div>
+            <div class="sub">0 → 1 = 100 ₽ · 1 → 2 = 100 ₽ · 0 → 2 = 200 ₽ · 0 → 11 = 1 100 ₽</div>
+            <div class="eagle-calc-grid">
+              <select id="adminFromLvl" onchange="updateEagleAdminCalc()">
+                <option value="0">Текущий: 0 lvl</option>
+                <option value="1">Текущий: 1 lvl</option>
+                <option value="2">Текущий: 2 lvl</option>
+                <option value="3">Текущий: 3 lvl</option>
+                <option value="4">Текущий: 4 lvl</option>
+                <option value="5">Текущий: 5 lvl</option>
+                <option value="6">Текущий: 6 lvl</option>
+                <option value="7">Текущий: 7 lvl</option>
+                <option value="8">Текущий: 8 lvl</option>
+                <option value="9">Текущий: 9 lvl</option>
+                <option value="10">Текущий: 10 lvl</option>
+              </select>
+              <select id="adminToLvl" onchange="updateEagleAdminCalc()">
+                <option value="1">Нужен: 1 lvl</option>
+                <option value="2" selected>Нужен: 2 lvl</option>
+                <option value="3">Нужен: 3 lvl</option>
+                <option value="4">Нужен: 4 lvl</option>
+                <option value="5">Нужен: 5 lvl</option>
+                <option value="6">Нужен: 6 lvl</option>
+                <option value="7">Нужен: 7 lvl</option>
+                <option value="8">Нужен: 8 lvl</option>
+                <option value="9">Нужен: 9 lvl</option>
+                <option value="10">Нужен: 10 lvl</option>
+                <option value="11">Нужен: 11 lvl</option>
+              </select>
+            </div>
+            <div class="eagle-calc-row">
+              <div id="adminCalcPreview" style="flex:1;font-weight:900;font-size:13px;color:var(--gold);"></div>
+              <button type="button" class="btn" onclick="applyAdminUpgrade()">Выбрать</button>
+            </div>
+          </div>
+
+          <div id="eagleGrid" class="eagle-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;">1. Данные аккаунта и 2. Реквизиты оплаты</div>
+        <input id="accountInput" placeholder="Введите ваш ID игрока Free Fire" />
+        <select id="serverInput" style="display:none;">
+          <option value="Server #1">EAGLE CRMP · Server #1</option>
+          <option value="Server #2">EAGLE CRMP · Server #2</option>
+        </select>
+
+        <div id="payBox" style="margin-top:10px;"></div>
+
+        <input id="receiptInput" type="file" accept="image/*" />
+        <button id="submitOrderBtn" class="submit-btn" type="button" onclick="submitOrder()">Я оплатил, отправить заказ</button>
+      </div>
+    </div>
+
+    <div id="tabHistory" class="card" style="display:none;">
+      <div style="font-weight:800;margin-bottom:8px;">История заказов</div>
+      <div id="historyList" class="sub">Заказов пока нет.</div>
+    </div>
+
+    <div id="tabReviews" class="card" style="display:none;">
+      <div style="font-weight:800;margin-bottom:6px;">Отзывы покупателей</div>
+      <div class="sub" style="margin-bottom:10px;">Оставить отзыв можно только после подтверждённой покупки (статус «Выдано»).</div>
+
+      <div id="reviewForm" style="display:none;margin-bottom:12px;padding:10px;border-radius:12px;background:var(--surface-2);">
+        <div id="reviewOrderTitle" style="font-weight:800;font-size:13px;"></div>
+        <select id="reviewRating">
+          <option value="5">★★★★★ — 5/5</option>
+          <option value="4">★★★★☆ — 4/5</option>
+          <option value="3">★★★☆☆ — 3/5</option>
+          <option value="2">★★☆☆☆ — 2/5</option>
+          <option value="1">★☆☆☆☆ — 1/5</option>
+        </select>
+        <textarea id="reviewText" rows="2" placeholder="Напишите, как прошла выдача..."></textarea>
+        <button class="submit-btn" type="button" onclick="submitReview()">Опубликовать отзыв</button>
+      </div>
+
+      <div id="reviewsList"></div>
+    </div>
+
+    <div id="tabFriends" class="card" style="display:none;">
+      <div style="font-weight:800;">Друзья</div>
+      <div class="sub" style="margin-top:6px;">Делитесь ссылкой на @bruce_shop_bot с игроками.</div>
+    </div>
+
+    <div id="tabSettings" class="card" style="display:none;">
+      <div style="font-weight:800;">Настройки</div>
+      <div class="sub" style="margin-top:6px;">Курс пересчёта: 1 СМН = <span id="rateLabel">12</span> ₽ · формула EC: EC / 60 ₽.</div>
+    </div>
+  </div>
+
+  <nav class="dock">
+    <button class="active" type="button" data-nav="shop" onclick="switchNav('shop')">Главная</button>
+    <button type="button" data-nav="history" onclick="switchNav('history')">История</button>
+    <button type="button" data-nav="reviews" onclick="switchNav('reviews')">Отзывы</button>
+    <button type="button" data-nav="friends" onclick="switchNav('friends')">Друзья</button>
+    <button type="button" data-nav="settings" onclick="switchNav('settings')">Настройки</button>
+  </nav>
+
+  <script>
+    const RATE_RUB_PER_SMN = 12;
+    const EC_DIVISOR = 60;
+    const ADMIN_STEP_PRICES = [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100];
+    const ORDERS_KEY = 'bruce_orders_v1';
+    const API_ORDER = '/api/order';
+    const API_REVIEWS = '/api/reviews';
+    const MAX_RECEIPT_BYTES = 10 * 1024 * 1024;
+
+    // Вставь токен от @BotFather и свой chatId, чтобы заказы приходили напрямую в Telegram.
+    // Если оставить пустым — код попробует отправить через API_ORDER (/api/order).
+    const TG_CONFIG = {
+      botToken: '8874823844:AAGaTfEzcGxgGBzGHsAB26pWWNzw8RPH2K4',
+      chatId: '7286064237',
+    };
+
+    const EMBEDDED_AUDIO_DATA_URI = '';
+    const AUDIO_CANDIDATES = [
+      './jingle-bells.m4a',
+      './jingle-bells.mp3',
+      './jingle_bells.mp3',
+      './jingle.mp3',
+      './Jingle Bells.mp3',
+    ];
+    const EMBEDDED_IMAGES = {};
+
+    const PAY_REQUISITES = {
+      RUB: [
+        { label: 'ЮMoney', value: '4100118589304842' },
+        { label: 'Visa / Карта', value: '5599002146012697' },
+      ],
+      SMN: [
+        { label: 'Dushanbe City (ДС)', value: '9762000164262882' },
+        { label: 'Корти Милли', value: '5058270284895827' },
+      ],
+    };
+
+    let currency = 'RUB';
+    let currentGame = 'ff';
+    let subTab = 'diamonds';
+    let eagleScreen = 'hub';
+    let currentEagleCat = null;
+    let selectedOrder = { game: 'FREE FIRE', name: '100 + 10 бонус', smn: 10 };
+    let activeReviewOrder = null;
+    let isSubmittingOrder = false;
+
+    let musicPlaying = false;
+    let musicMode = 'none';
+    let audioCtx = null;
+    let jingleTimer = null;
+
+    const JINGLE_NOTES = [
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [659.25, 1], [659.25, 2],
+      [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+      [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+      [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+      [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2],
+    ];
+
+    function syncMusicButton() {
+      const btn = document.getElementById('musicBtn');
+      if (!btn) return;
+      btn.textContent = musicPlaying ? '🔊 Jingle Bells' : '🔇 Jingle Bells';
+      btn.classList.toggle('on', musicPlaying);
+    }
+
+    function stopSynthJingle() {
+      if (jingleTimer) {
+        clearTimeout(jingleTimer);
+        jingleTimer = null;
+      }
+      if (musicMode === 'synth') {
+        musicMode = 'none';
+        musicPlaying = false;
+      }
+      syncMusicButton();
+    }
+
+    function playNote(freq, beats, tempoMs = 260) {
+      if (!audioCtx || !musicPlaying || musicMode !== 'synth') return;
+      const now = audioCtx.currentTime;
+      const dur = (beats * tempoMs) / 1000;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.05, dur * 0.95));
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
+
+    function runJingleLoop(step = 0) {
+      if (!musicPlaying || musicMode !== 'synth') return;
+      const [freq, beats] = JINGLE_NOTES[step % JINGLE_NOTES.length];
+      playNote(freq, beats);
+      jingleTimer = setTimeout(() => runJingleLoop(step + 1), beats * 260);
+    }
+
+    async function toggleMusic() {
+      const audio = document.getElementById('bgAudio');
+
+      if (musicPlaying) {
+        if (musicMode === 'synth') {
+          stopSynthJingle();
+          return;
+        }
+        if (audio) audio.pause();
+        musicMode = 'none';
+        musicPlaying = false;
+        syncMusicButton();
+        return;
+      }
+
+      const sources = EMBEDDED_AUDIO_DATA_URI
+        ? [EMBEDDED_AUDIO_DATA_URI, ...AUDIO_CANDIDATES]
+        : AUDIO_CANDIDATES;
+
+      for (const src of sources) {
+        try {
+          if (!audio) break;
+          audio.src = src;
+          audio.load();
+          await audio.play();
+          musicMode = 'file';
+          musicPlaying = true;
+          syncMusicButton();
+          return;
+        } catch (_) {}
+      }
+
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        alert('Браузер не поддерживает аудио.');
+        return;
+      }
+
+      audioCtx = audioCtx || new AudioContextClass();
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+      musicMode = 'synth';
+      musicPlaying = true;
+      syncMusicButton();
+      runJingleLoop(0);
+    }
+
+    const GAMES = {
+      ff: {
+        title: 'FREE FIRE',
+        sub: 'Алмазы и ваучеры · регион СНГ',
+        diamonds: [
+          { name: '100 + 10 бонус', smn: 10, old: 13 },
+          { name: '310 + 31 бонус', smn: 25, old: 28 },
+          { name: '520 + 52 бонус', smn: 41, old: 44 },
+          { name: '1060 + 106 бонус', smn: 79, old: 82 },
+          { name: '2180 + 218 бонус', smn: 157, old: 160 },
+          { name: '5600 + 560 бонус', smn: 395, old: 398 },
+        ],
+        vouchers: [
+          { name: 'Недельный ваучер', smn: 16, old: 20 },
+          { name: 'Месячный ваучер', smn: 75, old: 85 },
+        ]
+      },
+      so2: {
+        title: 'STANDOFF 2',
+        sub: 'Gold · регион СНГ',
+        diamonds: [
+          { name: '100 Gold', smn: 16, old: 19 },
+          { name: '500 Gold', smn: 75, old: 80 },
+          { name: '1000 Gold', smn: 145, old: 155 },
+          { name: '3000 Gold', smn: 420, old: 440 },
+        ],
+        vouchers: [{ name: 'Battle Pass', smn: 95, old: 105 }]
+      },
+      pubg: {
+        title: 'PUBG MOBILE',
+        sub: 'UC · регион СНГ',
+        diamonds: [
+          { name: '60 UC', smn: 12, old: 14 },
+          { name: '325 UC', smn: 58, old: 63 },
+          { name: '660 UC', smn: 115, old: 122 },
+          { name: '1800 UC', smn: 295, old: 310 },
+        ],
+        vouchers: [{ name: 'Royale Pass', smn: 85, old: 92 }]
+      }
+    };
+
+    const EAGLE_CATS = [
+      { id: 'cars', title: 'Тачки', desc: '10 лотов', icon: '🚗', badge: '' },
+      { id: 'skins', title: 'Одежда', desc: '11 лотов', icon: '🧥', badge: '' },
+      { id: 'admins', title: 'Админ Права', desc: 'Переходы до 11 lvl', icon: '👑', badge: '' },
+      { id: 'donate', title: 'Донат', desc: 'EAGLE COINS · EC / 60 ₽', icon: 'EC', badge: 'X60' },
+      { id: 'cases', title: 'Кейсы', desc: '10 лотов', icon: '🧰', badge: 'NEW' },
+    ];
+
+    const EAGLE_PAGES = {
+      cars: Array.from({ length: 10 }, (_, idx) => ({
+        name: `Тачка #${idx + 1}`,
+        rub: idx < 2 ? 479 : 479,
+        isNew: idx < 2,
+        img: `car-${idx + 1}.png`,
+      })),
+      skins: Array.from({ length: 11 }, (_, idx) => ({
+        name: `Одежда #${idx + 1}`,
+        rub: 479,
+        isNew: idx < 2,
+        img: `skin-${idx + 1}.png`,
+      })),
+      admins: [
+        { name: 'Админка 1 lvl', rub: 100, isNew: false, img: 'admin.png' },
+        { name: 'Админка 2 lvl', rub: 200, isNew: false, img: 'admin.png' },
+        { name: 'Админка 5 lvl', rub: 500, isNew: true, img: 'admin.png' },
+        { name: 'Админка 11 lvl', rub: 1100, isNew: true, img: 'admin.png' },
+      ],
+      donate: [
+        { name: '6 000 EC', rub: 100, isNew: true, img: 'coin.png' },
+        { name: '60 000 EC', rub: 1000, isNew: false, img: 'coin.png' },
+      ],
+      cases: Array.from({ length: 10 }, (_, idx) => {
+        const isSpecial = idx === 9;
+        return {
+          name: isSpecial ? 'Кейс #10 (Особый)' : `Кейс #${idx + 1}`,
+          rub: isSpecial ? 99 : 20,
+          isNew: idx < 3 || isSpecial,
+          isSpecial,
+          img: `keys-${idx + 1}.png`,
+        };
+      }),
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function getImgCandidates(img) {
+      if (!img) return [];
+      if (img.startsWith('http') || img.startsWith('data:')) return [img];
+      const base = img.replace(/^\.?\//, '').split('/').pop();
+      const stem = base.replace(/\.[^.]+$/, '');
+      const embedded = EMBEDDED_IMAGES[base] || EMBEDDED_IMAGES[stem];
+      const list = [
+        embedded,
+        `./${base}`,
+        `./${stem}`,
+        `./img/${base}`,
+        `./img/${stem}`,
+      ].filter(Boolean);
+      return [...new Set(list)];
+    }
+
+    function handleImgError(el) {
+      let rest = [];
+      try { rest = JSON.parse(el.dataset.fallbacks || '[]'); } catch { rest = []; }
+      if (rest.length) {
+        const next = rest.shift();
+        el.dataset.fallbacks = JSON.stringify(rest);
+        el.src = next;
+        return;
+      }
+      const span = document.createElement('span');
+      span.textContent = 'Нет фото';
+      el.replaceWith(span);
+    }
+
+    function renderPayRequisites() {
+      const box = document.getElementById('payBox');
+      const rows = PAY_REQUISITES[currency] || PAY_REQUISITES.RUB;
+      box.innerHTML = rows.map(r => `
+        <div class="pay-row">
+          <span>${escapeHtml(r.label)}: <b>${escapeHtml(r.value)}</b></span>
+          <button class="btn" type="button" onclick="copyCard('${escapeHtml(r.value)}')">Копировать</button>
+        </div>
+      `).join('');
+    }
+
+    function fmtStandard(smn, isShort = false) {
+      if (currency === 'RUB') return `${Math.round(smn * RATE_RUB_PER_SMN)} ₽`;
+      return isShort ? `${smn} СМН` : `${smn} СОМОНИ`;
+    }
+
+    function setCurrency(curr) {
+      currency = curr;
+      document.getElementById('btnSMN').classList.toggle('active', curr === 'SMN');
+      document.getElementById('btnRUB').classList.toggle('active', curr === 'RUB');
+      renderPayRequisites();
+      renderShop();
+      updateBanner();
+    }
+
+    function setSubTab(tab) {
+      subTab = tab;
+      document.getElementById('subDiamonds').classList.toggle('active', tab === 'diamonds');
+      document.getElementById('subVouchers').classList.toggle('active', tab === 'vouchers');
+      renderShop();
+    }
+
+    function switchGame(game) {
+      currentGame = game;
+      document.querySelectorAll('.game-btn').forEach(b => b.classList.toggle('active', b.dataset.game === game));
+      const isEagle = game === 'eagle';
+      document.getElementById('standardCard').style.display = isEagle ? 'none' : 'block';
+      document.getElementById('eagleHub').style.display = isEagle ? 'block' : 'none';
+      document.getElementById('serverInput').style.display = isEagle ? 'block' : 'none';
+      document.getElementById('accountInput').placeholder = isEagle
+        ? 'Введите Nick_Name (например: Alex_Eagle)'
+        : `Введите ваш ID игрока ${GAMES[game].title}`;
+      if (isEagle) {
+        eagleScreen = 'hub';
+        currentEagleCat = null;
+      }
+      renderShop();
+      updateBanner();
+    }
+
+    function openEaglePage(catId) {
+      currentEagleCat = catId;
+      eagleScreen = 'page';
+      renderShop();
+      if (catId === 'donate') updateEagleDonateCalc();
+      if (catId === 'admins') updateEagleAdminCalc();
+    }
+
+    function closeEaglePage() {
+      eagleScreen = 'hub';
+      currentEagleCat = null;
+      renderShop();
+    }
+
+    function updateEagleDonateCalc() {
+      const ec = Math.max(1, Number(document.getElementById('eagleEcInput')?.value) || 0);
+      const rub = Math.max(1, Math.ceil(ec / EC_DIVISOR));
+      const el = document.getElementById('eagleEcPreview');
+      if (el) {
+        const price = currency === 'RUB' ? `${rub} ₽` : `${Math.max(1, Math.round(rub / RATE_RUB_PER_SMN))} СМН`;
+        el.textContent = `Итого за ${ec.toLocaleString('ru-RU')} EC: ${price}`;
+      }
+    }
+
+    function applyCustomEagleEc() {
+      const ec = Math.max(1, Number(document.getElementById('eagleEcInput')?.value) || 0);
+      const rub = Math.max(1, Math.ceil(ec / EC_DIVISOR));
+      selectedOrder = { game: 'EAGLE CRMP', name: `${ec.toLocaleString('ru-RU')} EC`, rub };
+      renderShop();
+      updateBanner();
+    }
+
+    function calcAdminUpgradeRub(fromLvl, toLvl) {
+      const from = Math.max(0, Math.min(10, Number(fromLvl) || 0));
+      const to = Math.max(from + 1, Math.min(11, Number(toLvl) || from + 1));
+      let total = 0;
+      for (let lvl = from; lvl < to; lvl++) total += ADMIN_STEP_PRICES[lvl] ?? 100;
+      return { from, to, total };
+    }
+
+    function updateEagleAdminCalc() {
+      const fromEl = document.getElementById('adminFromLvl');
+      const toEl = document.getElementById('adminToLvl');
+      const preview = document.getElementById('adminCalcPreview');
+      if (!fromEl || !toEl || !preview) return;
+      let from = Number(fromEl.value);
+      let to = Number(toEl.value);
+      if (to <= from) {
+        to = Math.min(11, from + 1);
+        toEl.value = String(to);
+      }
+      const { total } = calcAdminUpgradeRub(from, to);
+      const price = currency === 'RUB' ? `${total} ₽` : `${Math.max(1, Math.round(total / RATE_RUB_PER_SMN))} СМН`;
+      preview.textContent = `Переход ${from} → ${to} lvl: ${price}`;
+    }
+
+    function applyAdminUpgrade() {
+      const from = Number(document.getElementById('adminFromLvl').value);
+      const to = Number(document.getElementById('adminToLvl').value);
+      const { total } = calcAdminUpgradeRub(from, to);
+      selectedOrder = { game: 'EAGLE CRMP', name: `Админ-права ${from} → ${to} lvl`, rub: total };
+      renderShop();
+      updateBanner();
+    }
+
+    function renderShop() {
+      if (currentGame === 'eagle') {
+        const hubScreen = document.getElementById('eagleHubScreen');
+        const pageScreen = document.getElementById('eaglePageScreen');
+
+        if (eagleScreen === 'page' && currentEagleCat) {
+          hubScreen.style.display = 'none';
+          pageScreen.style.display = 'block';
+          const cat = EAGLE_CATS.find(c => c.id === currentEagleCat);
+          document.getElementById('eaglePageTitle').textContent = cat ? cat.title : 'Категория';
+          document.getElementById('eagleDonateCalc').style.display = currentEagleCat === 'donate' ? 'block' : 'none';
+          document.getElementById('eagleAdminCalc').style.display = currentEagleCat === 'admins' ? 'block' : 'none';
+
+          const list = EAGLE_PAGES[currentEagleCat] || [];
+          document.getElementById('eagleGrid').innerHTML = list.map((it, i) => {
+            const sel = selectedOrder && selectedOrder.game === 'EAGLE CRMP' && selectedOrder.name === it.name;
+            const cls = ['eagle-item', it.isSpecial ? 'special' : '', sel ? 'selected' : ''].filter(Boolean).join(' ');
+            const badge = it.isSpecial
+              ? '<span class="tag-special">SPECIAL</span>'
+              : (it.isNew ? '<span class="tag-new">NEW</span>' : '');
+            const candidates = getImgCandidates(it.img);
+            const firstSrc = candidates[0] || '';
+            const fallbacks = JSON.stringify(candidates.slice(1)).replace(/"/g, '&quot;');
+            const priceLabel = currency === 'RUB'
+              ? `${it.rub} ₽`
+              : `${Math.max(1, Math.round(it.rub / RATE_RUB_PER_SMN))} СМН`;
+            return `
+              <div class="${cls}" onclick="pickEagle(${i})">
+                <div class="eagle-thumb">
+                  ${firstSrc
+                    ? `<img src="${firstSrc}" data-fallbacks="${fallbacks}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="handleImgError(this)" />`
+                    : 'Фото товара'}
+                </div>
+                <div style="font-weight:800;font-size:14px;">${escapeHtml(it.name)}${badge}</div>
+                <div style="font-weight:900;font-size:16px;margin-top:6px;">${priceLabel}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          pageScreen.style.display = 'none';
+          hubScreen.style.display = 'block';
+          document.getElementById('eagleCats').innerHTML = EAGLE_CATS.map(c => `
+            <button class="eagle-cat" type="button" onclick="openEaglePage('${c.id}')">
+              <div class="eagle-cat-left">
+                <div class="eagle-ico">${c.icon}</div>
+                <div>
+                  <div style="font-weight:800;font-size:15px;">${escapeHtml(c.title)} ${c.badge ? `<span class="badge">${escapeHtml(c.badge)}</span>` : ''}</div>
+                  <div class="sub">${escapeHtml(c.desc)}</div>
+                </div>
+              </div>
+              <span style="color:var(--muted);font-size:20px;">›</span>
+            </button>
+          `).join('');
+        }
+        return;
+      }
+
+      const g = GAMES[currentGame];
+      document.getElementById('gameTitle').textContent = g.title;
+      document.getElementById('gameSub').textContent = g.sub;
+      const list = g[subTab] || [];
+      document.getElementById('packsGrid').innerHTML = list.map((p, i) => {
+        const sel = selectedOrder && selectedOrder.game === g.title && selectedOrder.name === p.name;
+        return `
+          <button class="pack ${sel ? 'selected' : ''}" type="button" onclick="pickStandard(${i})">
+            <span class="disc">-1%</span>
+            <div style="font-weight:800;margin-top:6px;">${escapeHtml(p.name)}</div>
+            <div style="font-weight:900;margin-top:4px;">${fmtStandard(p.smn, true)} <span class="strike">${fmtStandard(p.old, true)}</span></div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickStandard(idx) {
+      const g = GAMES[currentGame];
+      const p = g[subTab][idx];
+      if (!p) return;
+      selectedOrder = { game: g.title, name: p.name, smn: p.smn };
+      renderShop();
+      updateBanner();
+    }
+
+    function pickEagle(idx) {
+      const it = EAGLE_PAGES[currentEagleCat]?.[idx];
+      if (!it) return;
+      selectedOrder = { game: 'EAGLE CRMP', name: it.name, rub: it.rub };
+      renderShop();
+      updateBanner();
+    }
+
+    function orderPriceText(order) {
+      if (!order) return '0 ₽';
+      if (order.rub !== undefined) {
+        if (currency === 'RUB') return `${order.rub} ₽`;
+        return `${Math.max(1, Math.round(order.rub / RATE_RUB_PER_SMN))} СОМОНИ`;
+      }
+      return fmtStandard(order.smn || 0, false);
+    }
+
+    function updateBanner() {
+      if (!selectedOrder) return;
+      document.getElementById('bannerPrice').textContent = orderPriceText(selectedOrder);
+      document.getElementById('bannerItem').textContent = `${selectedOrder.game} · ${selectedOrder.name}`;
+    }
+
+    async function copyCard(num) {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(num);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = num;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+      } catch (_) {}
+      alert('Скопировано: ' + num);
+    }
+
+    function loadOrders() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 50)));
+    }
+
+    async function sendOrderDirectToTelegram(payload, receiptFile) {
+      const base = `https://api.telegram.org/bot${TG_CONFIG.botToken.trim()}`;
+      const caption = [
+        `🛒 Новый заказ: ${payload.orderId}`,
+        `🎮 Игра / сервер: ${payload.server}`,
+        `📦 Товар: ${payload.item}`,
+        `💰 Сумма: ${payload.price} (${payload.currency})`,
+        `👤 Аккаунт: ${payload.nick}`,
+        `💳 Реквизиты: ${payload.method}`,
+        `📌 Статус: На проверке`,
+      ].join('\n');
+
+      if (receiptFile) {
+        const fd = new FormData();
+        fd.append('chat_id', TG_CONFIG.chatId.trim());
+        fd.append('caption', caption);
+        fd.append('document', receiptFile, receiptFile.name);
+        const res = await fetch(`${base}/sendDocument`, { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.description || `HTTP ${res.status}`);
+        return;
+      }
+
+      const res = await fetch(`${base}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CONFIG.chatId.trim(), text: caption }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.description || `HTTP ${res.status}`);
+    }
+
+    async function submitOrder() {
+      if (isSubmittingOrder) return;
+
+      const accInput = document.getElementById('accountInput');
+      const fileInput = document.getElementById('receiptInput');
+      const btn = document.getElementById('submitOrderBtn');
+
+      const acc = (accInput?.value || '').trim();
+      if (!acc) return alert('Введите ID или Nick_Name');
+
+      const receiptFile = fileInput?.files?.[0] || null;
+      if (receiptFile && receiptFile.size > MAX_RECEIPT_BYTES) {
+        return alert('Файл чека слишком большой (максимум 10 МБ).');
+      }
+
+      const serverVal = currentGame === 'eagle' ? document.getElementById('serverInput').value : 'СНГ';
+      const priceStr = orderPriceText(selectedOrder);
+      const methodSummary = currency === 'SMN'
+        ? 'ДС 9762000164262882 / Корти Милли 5058270284895827'
+        : 'ЮMoney 4100118589304842 / Карта 5599002146012697';
+
+      const payload = {
+        orderId: 'ORD-' + Date.now().toString().slice(-6),
+        nick: acc,
+        server: `${selectedOrder.game} · ${serverVal}`,
+        item: selectedOrder.name,
+        price: priceStr,
+        currency,
+        method: methodSummary,
+      };
+
+      const order = {
+        id: payload.orderId,
+        game: selectedOrder.game,
+        item: selectedOrder.name,
+        account: acc,
+        server: currentGame === 'eagle' ? serverVal : '',
+        price: priceStr,
+        status: 'pending',
+      };
+
+      isSubmittingOrder = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+      }
+
+      let tgSent = false;
+      let tgError = '';
+
+      try {
+        const hasDirectTg = Boolean(TG_CONFIG.botToken.trim() && TG_CONFIG.chatId.trim());
+        if (hasDirectTg) {
+          await sendOrderDirectToTelegram(payload, receiptFile);
+          tgSent = true;
+        } else {
+          let res;
+          if (receiptFile) {
+            const fd = new FormData();
+            Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+            fd.append('photo', receiptFile, receiptFile.name);
+            res = await fetch(API_ORDER, { method: 'POST', body: fd });
+          } else {
+            res = await fetch(API_ORDER, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+          }
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            tgSent = true;
+          } else {
+            tgError = data.error || `HTTP ${res.status}`;
+          }
+        }
+      } catch (err) {
+        tgError = err?.message || 'Ошибка сети';
+      } finally {
+        isSubmittingOrder = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Я оплатил, отправить заказ';
+        }
+      }
+
+      const orders = loadOrders().filter(o => o.id !== order.id);
+      orders.unshift(order);
+      saveOrders(orders);
+      renderHistory();
+      switchNav('history');
+
+      if (tgSent) {
+        if (accInput) accInput.value = '';
+        if (fileInput) fileInput.value = '';
+        alert(`Заказ ${order.id} создан и отправлен в Telegram!`);
+      } else {
+        alert(`Заказ ${order.id} сохранён в Истории, но в Telegram не ушёл (${tgError || 'не задан TG_CONFIG /API_ORDER'}).`);
+      }
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const orders = loadOrders();
+      if (!orders.length) {
+        box.textContent = 'Заказов пока нет.';
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div style="font-weight:800;">${escapeHtml(o.id)} · ${escapeHtml(o.game)} · ${escapeHtml(o.item)}</div>
+          <div class="sub">Аккаунт: ${escapeHtml(o.account)}${o.server ? ' (' + escapeHtml(o.server) + ')' : ''} · ${escapeHtml(o.price)}</div>
+          <div class="sub" style="margin-top:4px;">Статус: <b>${o.status === 'paid' ? 'Выдано' : 'На проверке'}</b></div>
+          ${o.status === 'paid'
+            ? `<button class="btn" type="button" style="margin-top:8px;" onclick="startReview('${escapeHtml(o.id)}')">Оставить отзыв</button>`
+            : ''}
+        </div>
+      `).join('');
+    }
+
+    function startReview(orderId) {
+      const order = loadOrders().find(o => o.id === orderId && o.status === 'paid');
+      if (!order) return alert('Отзыв доступен только после подтверждения заказа.');
+      activeReviewOrder = order;
+      switchNav('reviews');
+      document.getElementById('reviewOrderTitle').textContent = `Отзыв к заказу ${order.id} (${order.game} · ${order.item})`;
+      document.getElementById('reviewForm').style.display = 'block';
+    }
+
+    async function submitReview() {
+      if (!activeReviewOrder) return alert('Выберите подтверждённый заказ в Истории.');
+      const rating = Number(document.getElementById('reviewRating').value);
+      const text = document.getElementById('reviewText').value.trim();
+      if (!text) return alert('Напишите текст отзыва.');
+
+      try {
+        const res = await fetch(API_REVIEWS, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: activeReviewOrder.id, game: activeReviewOrder.game, rating, text }),
+        });
+        if (!res.ok) return alert('Не удалось опубликовать отзыв (проверьте /api/reviews и статус заказа).');
+
+        document.getElementById('reviewText').value = '';
+        document.getElementById('reviewForm').style.display = 'none';
+        activeReviewOrder = null;
+        await loadReviews();
+        alert('Отзыв опубликован.');
+      } catch {
+        alert('Ошибка сети при публикации отзыва.');
+      }
+    }
+
+    async function loadReviews() {
+      const box = document.getElementById('reviewsList');
+      try {
+        const res = await fetch(API_REVIEWS);
+        const list = res.ok ? await res.json() : [];
+        box.replaceChildren();
+        if (!Array.isArray(list) || !list.length) {
+          box.innerHTML = '<div class="sub">Отзывов пока нет.</div>';
+          return;
+        }
+        for (const r of list) {
+          const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+          const card = document.createElement('div');
+          card.className = 'review-card';
+          const head = document.createElement('div');
+          head.style.fontWeight = '800';
+          head.textContent = `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${r.game || ''} · ${r.createdAt || ''}`;
+          const body = document.createElement('div');
+          body.style.marginTop = '4px';
+          body.textContent = r.text || '';
+          card.append(head, body);
+          box.append(card);
+        }
+      } catch {
+        box.innerHTML = '<div class="sub">Лента общих отзывов подключится после настройки /api/reviews на Worker.</div>';
+      }
+    }
+
+    function switchNav(nav) {
+      document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('active', b.dataset.nav === nav));
+      document.getElementById('tabShop').style.display = nav === 'shop' ? 'block' : 'none';
+      document.getElementById('tabHistory').style.display = nav === 'history' ? 'block' : 'none';
+      document.getElementById('tabReviews').style.display = nav === 'reviews' ? 'block' : 'none';
+      document.getElementById('tabFriends').style.display = nav === 'friends' ? 'block' : 'none';
+      document.getElementById('tabSettings').style.display = nav === 'settings' ? 'block' : 'none';
+      if (nav === 'history') renderHistory();
+      if (nav === 'reviews') loadReviews();
+    }
+
+    const bgAudio = document.getElementById('bgAudio');
+    bgAudio?.addEventListener('ended', () => {
+      if (musicMode === 'file') {
+        musicMode = 'none';
+        musicPlaying = false;
+        syncMusicButton();
+      }
+    });
+    bgAudio?.addEventListener('pause', () => {
+      if (musicMode === 'file') {
+        musicMode = 'none';
+        musicPlaying = false;
+        syncMusicButton();
+      }
+    });
+    bgAudio?.addEventListener('play', () => {
+      if (musicMode === 'file') {
+        musicPlaying = true;
+        syncMusicButton();
+      }
+    });
+
+    document.getElementById('rateLabel').textContent = RATE_RUB_PER_SMN;
+    renderPayRequisites();
+    renderShop();
+    updateBanner();
+    renderHistory();
+    loadReviews();
+  </script>
+</body>
+</html>
